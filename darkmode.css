@@ -1,0 +1,224 @@
+/* ─── DARK MODE ─── */
+html.dark {
+  --ink:       #ffffff;
+  --ink2:      #e6edf7;
+  --ink3:      #c2cfdf;
+  --ink4:      #8fa1b8;
+
+  --surface:   #162033;
+  --surface2:  #0b1220;
+  --surface3:  #1b263b;
+
+  --border:    #2f3d55;
+  --border2:   #4b5d7a;
+ 
+  --blue-l:    #102a43;
+  --blue-m:    #3b82f6;
+
+  --purple-l:  #2b145c;
+  --purple-m:  #8b5cf6;
+
+  --green-l:   #052e2b;
+  --green-m:   #10b981;
+
+  --amber-l:   #2b1c07;
+  --amber-m:   #f59e0b;
+
+  --red-l:     #2a0d12;
+  --red-m:     #ef4444;
+ 
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.22);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.45);
+}
+ 
+html.dark body {
+  background: var(--surface2);
+  color: var(--ink2);
+}
+ 
+html.dark .topbar {
+  background: var(--surface);
+  border-bottom-color: var(--border);
+}
+ 
+html.dark .login-box {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-md);
+}
+ 
+html.dark .login-right {
+  background: var(--surface2);
+}
+ 
+html.dark .role-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+ 
+html.dark .role-card:hover {
+  background: var(--surface3);
+  border-color: var(--border2);
+}
+ 
+html.dark .role-card.active {
+  background: var(--blue-l);
+  border-color: var(--blue-m);
+}
+ 
+html.dark .form-group input {
+  background: var(--surface3);
+  border-color: var(--border);
+  color: var(--ink);
+}
+ 
+html.dark .form-group input::placeholder {
+  color: var(--ink4);
+}
+ 
+html.dark .demo-hint {
+  background: var(--surface3);
+  border-color: var(--border);
+}
+ 
+html.dark .card,
+html.dark .stat-card,
+html.dark .assign-row,
+html.dark .stu-card,
+html.dark .grade-subject-card,
+html.dark .gpa-card,
+html.dark .risk-row + .risk-row,
+html.dark .add-form-card {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+ 
+html.dark .assign-row:hover {
+  border-color: #64748b;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+}
+ 
+html.dark .chip {
+  background: var(--surface3);
+  border-color: var(--border);
+  color: var(--ink2);
+}
+ 
+html.dark .fb-textarea,
+html.dark .grade-input,
+html.dark .grade-select,
+html.dark .form-group input,
+html.dark .form-group select {
+  background: var(--surface3);
+  border-color: var(--border);
+  color: var(--ink);
+}
+ 
+html.dark .form-group select {
+  color: var(--ink2);
+}
+ 
+html.dark .login-box-header h2,
+html.dark .rc-title {
+  color: var(--ink);
+}
+ 
+html.dark .g-a {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+html.dark .g-b {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+html.dark .g-c {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+}
+html.dark .g-d {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fda4af;
+}
+html.dark .g-f {
+  background: rgba(190, 24, 93, 0.16);
+  color: #f9a8d4;
+}
+ 
+html.dark .tn-btn.active {
+  background: var(--blue-l);
+  color: #dbeafe;
+  border-color: var(--blue-m);
+}
+ 
+html.dark .filter-btn.active {
+  background: var(--blue-l);
+  color: #dbeafe;
+  border-color: var(--blue-m);
+}
+ 
+html.dark .btn-logout:hover {
+  background: var(--red-l);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+ 
+html.dark .score-big,
+html.dark .gpa-number {
+  color: #93c5fd;
+}
+ 
+/* ─── THEME + LANG TOGGLE ─── */
+.theme-btn {
+  padding: 4px 8px;
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r8);
+  background: transparent;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--ink3);
+  line-height: 1;
+}
+
+.theme-btn:hover {
+  background: var(--surface3);
+  border-color: var(--border2);
+  color: var(--ink);
+}
+ 
+/* ─── LANG TOGGLE ─── */
+.lang-toggle {
+  display: flex;
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r8);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink4);
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.3px;
+}
+
+.lang-btn:first-child {
+  border-right: 1.5px solid var(--border2);
+}
+
+.lang-btn.active {
+  background: var(--blue-m);
+  color: #fff;
+}
+
+.lang-btn:not(.active):hover {
+  background: var(--surface3);
+  color: var(--ink);
+}

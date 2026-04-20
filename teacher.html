@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScoreTrack — Instructor Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="darkmode.css" />
+  <script src="theme.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="tb-left">
+      <div class="tb-brand">
+        <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="#8B5CF6" fill-opacity="0.15"/>
+          <path d="M10 24L18 10L26 24H10Z" fill="#8B5CF6" fill-opacity="0.9"/>
+          <circle cx="18" cy="20" r="4" fill="#8B5CF6"/>
+        </svg>
+        ScoreTrack
+      </div>
+      <div class="tb-role-pill teacher-pill">Instructor</div>
+    </div>
+    <nav class="tb-nav">
+      <button class="tn-btn active" id="nav-tdashboard"   onclick="showPage('tdashboard', this)"   data-i18n="nav_tdashboard">Course Overview</button>
+      <button class="tn-btn"        id="nav-tassignments" onclick="showPage('tassignments', this)" data-i18n="nav_tassignments">Assignments</button>
+      <button class="tn-btn"        id="nav-tstudents"    onclick="showPage('tstudents', this)"    data-i18n="nav_tstudents">Students</button>
+    </nav>
+    <div class="tb-right">
+      <!-- Theme Toggle -->
+      <button class="theme-btn" onclick="toggleTheme()" title="Switch theme">☾</button>
+      <!-- Language Toggle -->
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="lang-en" onclick="switchLang('en')">EN</button>
+        <button class="lang-btn"        id="lang-th" onclick="switchLang('th')">TH</button>
+      </div>
+      <div class="tb-user">
+        <div class="user-avatar teacher-av" id="user-av">O</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name">Asst.Prof.Dr. Orapin</div>
+          <div class="user-sub"  id="user-sub-teacher">CS301 Algorithms</div>
+        </div>
+      </div>
+      <button class="btn-logout" data-i18n="btn_logout" onclick="doLogout()">Log out</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- PAGE: Course Overview -->
+    <section class="page on" id="page-tdashboard">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="page_tdashboard_title">Course Overview</h1>
+        <p  class="page-sub"   data-i18n="page_tdashboard_sub">CS301 Algorithms · Semester 1 / 2567</p>
+      </div>
+      <div class="stats-grid" id="t-stats"></div>
+      <div class="card chart-card">
+        <div class="card-header">
+          <div class="card-title" data-i18n="score_dist">Class score distribution</div>
+        </div>
+        <div class="chart-area">
+          <div class="chart-bars"   id="t-chart-bars"></div>
+          <div class="chart-labels" id="t-chart-labels"></div>
+        </div>
+      </div>
+      <div class="section-header">
+        <div class="section-title" data-i18n="at_risk_students">At-risk students</div>
+        <div class="risk-badge-count" id="t-risk-count">0 students flagged</div>
+      </div>
+      <div id="t-risk-list"></div>
+    </section>
+
+    <!-- PAGE: Assignments -->
+    <section class="page" id="page-tassignments">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="page_tassign_title">Assignments & Exams</h1>
+        <p  class="page-sub"   data-i18n="page_tassign_sub">Manage all tasks assigned to your class</p>
+      </div>
+      <div class="card add-form-card" id="add-form-card" style="display:none">
+        <div class="card-title" style="margin-bottom:16px" data-i18n="btn_add">Add assignment</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="add_title_label">Assignment title</label>
+            <input type="text" id="m-title" data-i18n-ph="add_title_ph" placeholder="e.g. Midterm Exam: OOP" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="add_subject_label">Subject</label>
+            <select id="m-subject">
+              <option>CS301 Algorithms</option>
+              <option>CS302 Database Systems</option>
+              <option>CS303 Network Security</option>
+              <option>CS304 Web Development</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="add_type_label">Type</label>
+            <select id="m-type">
+              <option>Assignment</option>
+              <option>Quiz</option>
+              <option>Exam</option>
+              <option>Project</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="add_due_label">Due date</label>
+            <input type="date" id="m-due" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="add_max_label">Max score</label>
+            <input type="number" id="m-max" placeholder="100" value="100" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-secondary" data-i18n="btn_cancel" onclick="hideAddForm()">Cancel</button>
+          <button class="btn-primary"   data-i18n="btn_add"    onclick="addAssignment()">Add assignment</button>
+        </div>
+      </div>
+      <div class="section-header">
+        <div class="section-title" data-i18n="page_tassign_title">Assignments</div>
+        <button class="btn-add" data-i18n="btn_add_assign" onclick="toggleAddForm()">+ Add assignment</button>
+      </div>
+      <div class="assign-list" id="t-assign-list"></div>
+    </section>
+
+    <!-- PAGE: Students -->
+    <section class="page" id="page-tstudents">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="page_tstudents_title">Student Performance</h1>
+        <p  class="page-sub"   data-i18n="page_tstudents_sub">Grade work and write feedback</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-i18n="filter_all"       onclick="filterStudents('all', this)">All students</button>
+        <button class="filter-btn"        data-i18n="filter_risk"      onclick="filterStudents('at-risk', this)">At risk only</button>
+        <button class="filter-btn"        data-i18n="filter_excellent" onclick="filterStudents('excellent', this)">Excellent (A)</button>
+      </div>
+      <div id="t-student-list"></div>
+    </section>
+
+  </main>
+
+  <script src="db.js"></script>
+  <script src="i18n.js"></script>
+  <script src="auth.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScoreTrack — Student Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="darkmode.css" />
+  <script src="theme.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="tb-left">
+      <div class="tb-brand">
+        <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="#3B82F6" fill-opacity="0.15"/>
+          <path d="M10 24L18 10L26 24H10Z" fill="#3B82F6" fill-opacity="0.9"/>
+          <circle cx="18" cy="20" r="4" fill="#3B82F6"/>
+        </svg>
+        ScoreTrack
+      </div>
+      <div class="tb-role-pill student-pill">Student</div>
+    </div>
+    <nav class="tb-nav">
+      <button class="tn-btn active" id="nav-dashboard"   onclick="showPage('dashboard', this)"   data-i18n="nav_dashboard">My Performance</button>
+      <button class="tn-btn"        id="nav-assignments" onclick="showPage('assignments', this)" data-i18n="nav_assignments">Assignments</button>
+      <button class="tn-btn"        id="nav-grades"      onclick="showPage('grades', this)"      data-i18n="nav_grades">Grades</button>
+    </nav>
+    <div class="tb-right">
+      <!-- Theme Toggle -->
+      <button class="theme-btn" onclick="toggleTheme()" title="Switch theme">☾</button>
+      <!-- Language Toggle -->
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="lang-en" onclick="switchLang('en')">EN</button>
+        <button class="lang-btn"        id="lang-th" onclick="switchLang('th')">TH</button>
+      </div>
+      <div class="tb-user">
+        <div class="user-avatar student-av" id="user-av">S</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name">Somchai Jaidee</div>
+          <div class="user-sub"  id="user-sub">Year 3 · CS</div>
+        </div>
+      </div>
+      <button class="btn-logout" data-i18n="btn_logout" onclick="doLogout()">Log out</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- PAGE: My Performance -->
+    <section class="page on" id="page-dashboard">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="page_dashboard_title">My Performance</h1>
+        <p  class="page-sub"   data-i18n="page_dashboard_sub">Semester 1 / 2567 — overview at a glance</p>
+      </div>
+      <div class="stats-grid" id="s-stats"></div>
+      <div class="card chart-card">
+        <div class="card-header">
+          <div class="card-title" id="chart-title">Score performance — all assignments</div>
+        </div>
+        <div class="chart-area">
+          <div class="chart-bars"   id="s-chart-bars"></div>
+          <div class="chart-labels" id="s-chart-labels"></div>
+        </div>
+      </div>
+      <div class="section-header">
+        <div class="section-title" data-i18n="upcoming_deadlines">Upcoming deadlines</div>
+      </div>
+      <div class="assign-list" id="s-upcoming"></div>
+    </section>
+
+    <!-- PAGE: Assignments -->
+    <section class="page" id="page-assignments">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="page_assign_title">All Assignments & Exams</h1>
+        <p  class="page-sub"   data-i18n="page_assign_sub">Submitted, pending, and graded work</p>
+      </div>
+      <div class="assign-list" id="s-all-assignments"></div>
+    </section>
+
+    <!-- PAGE: Grades -->
+    <section class="page" id="page-grades">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="page_grades_title">Grades & GPA</h1>
+        <p  class="page-sub"   data-i18n="page_grades_sub">Subject breakdown and cumulative GPA</p>
+      </div>
+      <div class="grades-grid" id="s-grades-grid"></div>
+      <div class="card gpa-card">
+        <div class="gpa-main">
+          <div class="gpa-number" id="s-gpa">3.42</div>
+          <div class="gpa-info">
+            <div class="gpa-label"  data-i18n="gpa_label">Cumulative GPA</div>
+            <div class="gpa-sub"    data-i18n="gpa_sub">Based on graded subjects this term</div>
+            <div class="gpa-proj"   id="gpa-proj-line"><span data-i18n="gpa_proj">Projected end-of-term:</span> <strong id="s-proj-gpa">3.50+</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="db.js"></script>
+  <script src="i18n.js"></script>
+  <script src="auth.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>
